@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos Web | NovaMedia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-purple: #b084f5;
+      --dark-bg: #050505;
+      --accent-glow: #8a2be2;
+    }
+
+    body {
+      background: linear-gradient(135deg, #050505, #1a0033, #050505);
+      background-size: 400% 400%;
+      animation: fondoAnimado 15s ease infinite;
+      font-family: 'Rajdhani', sans-serif; /* Fuente más legible para descripciones */
+      margin: 0;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .btn-regresar {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--neon-purple);
+      text-shadow: 0 0 15px var(--accent-glow), 0 0 30px var(--neon-purple);
+    }
+
+    /* Grid de Proyectos */
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 20px;
+      max-width: 1200px;
+      width: 90%;
+      margin-bottom: 100px;
+    }
+
+    .card {
+      background: rgba(20, 20, 30, 0.8);
+      border: 1px solid var(--neon-purple);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(176, 132, 245, 0.4);
+      border-color: #fff;
+    }
+
+    .img-container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: #111;
+      position: relative;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: 0.5s;
+    }
+
+    .card:hover img {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info h3 {
+      margin: 0 0 10px 0;
+      color: var(--neon-purple);
+      font-size: 1.4rem;
+    }
+
+    .info p {
+      font-size: 0.95rem;
+      color: #ccc;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .tech-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      background: rgba(138, 43, 226, 0.2);
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--accent-glow);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-visit {
+      margin-top: auto;
+      display: inline-block;
+      text-align: center;
+      background: transparent;
+      border: 1px solid var(--neon-purple);
+      color: var(--neon-purple);
+      padding: 10px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-visit:hover {
+      background: var(--neon-purple);
+      color: #000;
+      box-shadow: 0 0 15px var(--neon-purple);
+    }
+
+    /* Botón de regreso */
+    .btn-regresar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(176, 132, 245, 0.9);
+      color: #000;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(176, 132, 245, 0.5);
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    .btn-regresar:hover {
+      background: #fff;
+      transform: translateX(-50%) scale(1.1);
+
+/* --- Estilos para el Visualizador de Celular --- */
+
+.contenedor-celular-visual {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 0;
+  perspective: 1000px; /* Efecto 3D suave */
+}
+
+.enlace-celular {
+  position: relative;
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+/* Marco del teléfono (Android/Generic style) */
+.marco-telefono {
+  width: 250px;
+  height: 500px;
+  background: #111; /* Color del borde del teléfono */
+  border: 12px solid #222; /* Borde físico */
+  border-radius: 36px;
+  box-shadow: 0 0 15px rgba(176, 132, 245, 0.3);
+  overflow: hidden;
+  position: relative;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Pequeña muesca (Notch) para la cámara */
+.camara-notch {
+  width: 60px;
+  height: 15px;
+  background: #222;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  z-index: 10;
+}
+
+/* La captura de pantalla dentro del teléfono */
+.captura-app {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ajusta la imagen sin deformarla */
+  border-radius: 24px; /* Un poco menos que el marco */
+}
+
+/* Superposición al pasar el mouse (Hover) */
+.hover-overlay {
+  position: absolute;
+  top: 12px; /* Ajuste para el borde del teléfono */
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  background: rgba(138, 43, 226, 0.8); /* Morado neón translúcido */
+  color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 24px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: bold;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+/* --- Efectos Hover (Interacción) --- */
+
+.contenedor-celular-visual:hover .marco-telefono {
+  border-color: #b084f5; /* El borde se ilumina */
+  box-shadow: 0 0 30px rgba(176, 132, 245, 0.6);
+}
+
+.contenedor-celular-visual:hover .enlace-celular {
+  transform: rotateY(10deg) scale(1.02); /* Pequeño giro 3D */
+}
+
+.contenedor-celular-visual:hover .hover-overlay {
+  opacity: 1; /* Muestra el texto "Ver Código" */
+}
+
+/* Responsivo para pantallas muy pequeñas */
+@media (max-width: 400px) {
+  .marco-telefono {
+    width: 200px;
+    height: 400px;
+    border-radius: 28px;
+  }
+}
+}
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Web Development Portfolio</h1>
+    <p>Explora mis aplicaciones y arquitecturas desplegadas en GitHub Pages</p>
+  </header>
+
+  <section class="galeria">
+    
+    <article class="card">
+      <div class="img-container">
+        <img src="img/casatursmo.jpeg" alt="AgroFlow AI">
+      </div>
+      <div class="info">
+        <h3>Viaja Casanare Turismo</h3>
+        <div class="tech-tags">
+          <span class="tag">JavaScript</span>
+          <span class="tag">AI chatboot</span>
+          <span class="tag">CSS3</span>
+        </div>
+        <p>Aplicacion web destinada al turismo en el departamento de casanare , cuenta con el desarrollo de un chatbot integrado con intelgenca artfcial</p>
+        <a href="https://juan940616-maker.github.io/CASATUSR/" target="_blank" class="btn-visit">Ver Proyecto Live</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="img-container">
+        <img src="img/captura-mprbeats.jpg" alt="MPR Beats">
+      </div>
+      <div class="info">
+        <h3>MPR Beats Shop</h3>
+        <div class="tech-tags">
+          <span class="tag">HTML5</span>
+          <span class="tag">Audio JS</span>
+          <span class="tag">PHP</span>
+        </div>
+        <p>Tienda interactiva para la venta de beats. Incluye reproductor personalizado y sistema de filtros por género (Trap, Reggaeton).</p>
+        <a href="https://tu-usuario.github.io/mprbeats/" target="_blank" class="btn-visit">Ver Proyecto Live</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="img-container">
+        <img src="img/wx pag.jpeg" alt="NovaMedia landing">
+      </div>
+      <div class="info">
+        <h3>NovaMedia Agency</h3>
+        <div class="tech-tags">
+          <span class="tag">Parallax</span>
+          <span class="tag">Mobile First</span>
+          <span class="tag">UX/UI</span>
+        </div>
+        <p>Landing page corporativa con estética cyberpunk, animaciones fluidas y optimización completa para dispositivos móviles.</p>
+        <a href="https://juan940616.wixstudio.com/novomedia" target="_blank" class="btn-visit">Ver Proyecto Live</a>
+      </div>
+    </article>
+ 
+ <article class="card project-app">
+  <div class="info">
+    <h3>Pedidos Restaurante V2</h3>
+    <div class="tech-tags">
+      <span class="tag">App Inventor</span>
+      <span class="tag">Mobile UI</span>
+      <span class="tag">Android</span>
+    </div>
+    
+    <div class="contenedor-celular-visual">
+      <a href="https://github.com/juan940616-maker/appPEDDOS-RESTAURATES" target="_blank" class="enlace-celular">
+        <div class="marco-telefono">
+          <div class="camara-notch"></div>
+          <img src="img/app nventor.jpeg" alt="Captura de App Pedidos Restaurante" class="captura-app">
+        </div>
+        <div class="hover-overlay">
+          
+        </div>
+      </a>
+    </div>
+
+    <p>Aplicación interactiva para la gestión de pedidos en tiempo real. Desarrollada para agilizar el servicio en sala.</p>
+    <a href="https://github.com/juan940616-maker/appPEDDOS-RESTAURATES" target="_blank" class="btn-visit">Ver en GitHub Pages</a>
+  </div>
+</article>
+
+  <a href="index.html" class="btn-regresar">← Volver al Home</a>
+
+</body>
+</html>

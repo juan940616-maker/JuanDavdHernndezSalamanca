@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería Neon | NovaMedia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: linear-gradient(135deg, #050505, #1a0033, #050505);
+      background-size: 400% 400%;
+      animation: fondoAnimado 15s ease infinite;
+      font-family: 'Orbitron', sans-serif;
+      margin: 0;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 2rem;
+      color: #b084f5;
+      text-shadow: 0 0 15px #8a2be2, 0 0 30px #b084f5;
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 40px;
+      max-width: 1200px;
+      width: 100%;
+    }
+
+    .item {
+      background: rgba(20,20,30,0.9);
+      border: 2px solid #b084f5;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+
+    .item:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(176,132,245,0.6);
+    }
+
+    .item img {
+      width: 100%;
+      height: auto;
+      transition: transform 0.4s ease;
+    }
+
+    .item h3 {
+      margin: 10px 0;
+      color: #b084f5;
+      text-shadow: 0 0 10px #8a2be2, 0 0 20px #b084f5;
+    }
+
+    .item p {
+      padding: 0 15px 15px;
+      font-size: 0.9rem;
+      color: #ddd;
+    }
+
+    /* Modal pantalla completa */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 3000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5,5,10,0.95);
+      backdrop-filter: blur(8px);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 80%;
+      border: 3px solid #b084f5;
+      box-shadow: 0 0 40px #8a2be2;
+      animation: zoomIn 0.5s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.5); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal h3 {
+      margin-top: 20px;
+      color: #b084f5;
+      text-shadow: 0 0 15px #8a2be2, 0 0 30px #b084f5;
+    }
+
+    .modal p {
+      color: #ccc;
+      max-width: 600px;
+      text-align: center;
+      margin-top: 10px;
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 2rem;
+      color: #fff;
+      cursor: pointer;
+      text-shadow: 0 0 10px #b084f5;
+    }
+
+    /* Botón de regreso */
+    .btn-regresar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #b084f5;
+      color: #000;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(176,132,245,0.7);
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .btn-regresar:hover {
+      transform: scale(1.1);
+      background: #8a2be2;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Galería de Diseño Grafico </h1>
+    <p>Haz clic en una imagen para verla en pantalla completa </p>
+  </header>
+
+  <section class="galeria">
+    <div class="item" onclick="abrirModal('img/jaguarr-sin-fondo.webp','Ilustración Jaguar','Diseño conceptual con estilo futurista.')">
+      <img src="img/jaguarr-sin-fondo.webp" alt="Jaguar">
+      <h3>Ilustración Vectorial</h3>
+      <p>Diseño conceptual con estilo futurista.
+        Diseño vectorial y creatvo en ilstraciones.</p>
+    </div>
+
+    <div class="item" onclick="abrirModal('img/627559306_1932146944848775_5566711926126540337_n.jpg','Cartel Hip Hop','Composición gráfica con acento cyberpunk.')">
+      <img src="img/627559306_1932146944848775_5566711926126540337_n.jpg" alt="Hip Hop">
+      <h3>Logotipos </h3>
+      <p>Composición gráfica de logos atravez de vectorzacion en illustrator .</p>
+    </div>
+
+    <div class="item" onclick="abrirModal('img/proyecto3.jpg','Arte Digital','Exploración visual con efectos neón.')">
+      <img src="img/Amigas y amigos .. es un orgullo compartir esta 👇 noticia con ustedes !! En estas próximas sema.jpg" alt="Arte Digital">
+      <h3>Muckups</h3>
+      <p>Diseño creativo de muckup para productos de la industria en general, ropa , accesorios , caja ,  ETC.</p>
+    </div>
+
+    <div class="item" onclick="abrirModal('img/proyecto4.jpg','Fotografía Conceptual','Fotografía intervenida con estilo futurista.')">
+      <img src="img/COMC.jpg" alt="Fotografía Conceptual">
+      <h3>Flayers infografias </h3>
+      <p>Diseño e ilustacion de infografias , banners , flayers y compocicion de imagen.</p>
+    </div>
+  </section>
+  <div class="item" onclick="abrirModal('img/proyecto4.jpg','Fotografía Conceptual','Fotografía intervenida con estilo futurista.')">
+      <img src="img/TRATA FOTO.jpg" alt="Fotografía Conceptual">
+      <h3>Tratamiento fotografico </h3>
+      <p>Tratamiento fotografico y restauracion de fotografia.</p>
+    </div>
+  </section>
+
+  <!-- Modal -->
+  <div class="modal" id="modal">
+    <span class="cerrar" onclick="cerrarModal()">×</span>
+    <img id="modal-img" src="" alt="">
+    <h3 id="modal-titulo"></h3>
+    <p id="modal-desc"></p>
+  </div>
+
+  <!-- Botón de regreso -->
+  <a href="index.html" class="btn-regresar">← Regresar al Inicio</a>
+
+  <script>
+    function abrirModal(src, titulo, desc) {
+      document.getElementById('modal-img').src = src;
+      document.getElementById('modal-titulo').textContent = titulo;
+      document.getElementById('modal-desc').textContent = desc;
+      document.getElementById('modal').style.display = 'flex';
+    }
+
+    function cerrarModal() {
+      document.getElementById('modal').style.display = 'none';
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UX & AI Portfolio | NovaMedia</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-purple: #b084f5;
+      --dark-bg: #050505;
+      --accent-glow: #8a2be2;
+    }
+
+    body {
+      background: linear-gradient(135deg, #050505, #1a0033, #050505);
+      background-size: 400% 400%;
+      animation: fondoAnimado 15s ease infinite;
+      font-family: 'Rajdhani', sans-serif;
+      margin: 0;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .btn-regresar {
+      font-family: 'Orbitron', sans-serif;
+    }
+
+    @keyframes fondoAnimado {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem;
+      color: var(--neon-purple);
+      text-shadow: 0 0 15px var(--accent-glow), 0 0 30px var(--neon-purple);
+    }
+
+    .galeria {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+      padding: 20px;
+      max-width: 1200px;
+      width: 90%;
+      margin-bottom: 100px;
+    }
+
+    .card {
+      background: rgba(20, 20, 30, 0.8);
+      border: 1px solid var(--neon-purple);
+      border-radius: 15px;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 0 30px rgba(176, 132, 245, 0.4);
+      border-color: #fff;
+    }
+
+    .img-container {
+      width: 100%;
+      height: 200px;
+      overflow: hidden;
+      background: #111;
+    }
+
+    .img-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.8;
+      transition: 0.5s;
+    }
+
+    .card:hover img {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+
+    .info {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info h3 {
+      margin: 0 0 10px 0;
+      color: var(--neon-purple);
+      font-size: 1.4rem;
+    }
+
+    .info p {
+      font-size: 0.95rem;
+      color: #ccc;
+      line-height: 1.4;
+      margin-bottom: 20px;
+    }
+
+    .tech-tags {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.7rem;
+      background: rgba(138, 43, 226, 0.2);
+      padding: 4px 10px;
+      border-radius: 5px;
+      border: 1px solid var(--accent-glow);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-visit {
+      margin-top: auto;
+      display: inline-block;
+      text-align: center;
+      background: transparent;
+      border: 1px solid var(--neon-purple);
+      color: var(--neon-purple);
+      padding: 10px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn-visit:hover {
+      background: var(--neon-purple);
+      color: #000;
+      box-shadow: 0 0 15px var(--neon-purple);
+    }
+
+    .btn-regresar {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(176, 132, 245, 0.9);
+      color: #000;
+      padding: 12px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 0 20px rgba(176, 132, 245, 0.5);
+      z-index: 1000;
+      transition: 0.3s;
+    }
+
+    .btn-regresar:hover {
+      background: #fff;
+      transform: translateX(-50%) scale(1.1);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>UX/UI & AI Solutions</h1>
+    <p>Diseño de experiencias centradas en el usuario e implementaciones de Inteligencia Artificial</p>
+  </header>
+
+  <section class="galeria">
+    
+    <article class="card">
+      <div class="img-container">
+        <img src="img/fa.jpeg" alt="Prototipado en Figma">
+      </div>
+      <div class="info">
+        <h3>Design System & Figma</h3>
+        <div class="tech-tags">
+          <span class="tag">Figma</span>
+          <span class="tag">UX Research</span>
+          <span class="tag">UI Design</span>
+        </div>
+        <p>Prototipos de alta fidelidad y sistemas de diseño escalables. Enfoque en accesibilidad y flujos de usuario optimizados para conversión.</p>
+        <a href="https://www.figma.com/design/tatR17hJecOhGTubb2dxyZ/Untitled?node-id=0-1&m=dev&t=zd5vsXMYQnxsipt1-1" target="_blank" class="btn-visit">Ver Prototipo</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="img-container">
+        <img src="img/python-ai.jpg" alt="Python AI Agents">
+      </div>
+      <div class="info">
+        <h3>AI Agents & Python</h3>
+        <div class="tech-tags">
+          <span class="tag">Python</span>
+          <span class="tag">LLMs</span>
+          <span class="tag">OpenAI API</span>
+        </div>
+        <p>Desarrollo de agentes inteligentes autónomos utilizando Python para procesamiento de lenguaje natural y automatización de tareas complejas.</p>
+        <a href="https://github.com/tu-usuario/repo-python-ai" target="_blank" class="btn-visit">Ver Código en GitHub</a>
+      </div>
+    </article>
+
+    <article class="card">
+      <div class="img-container">
+        <img src="img/b2b-automation.jpg" alt="B2B AI Automation">
+      </div>
+      <div class="info">
+        <h3>B2B AI Automation</h3>
+        <div class="tech-tags">
+          <span class="tag">AI Strategy</span>
+          <span class="tag">API Rest</span>
+          <span class="tag">Workflows</span>
+        </div>
+        <p>Implementación de flujos de trabajo automatizados para empresas, integrando agentes virtuales que optimizan la eficiencia operativa y ventas.</p>
+        <a href="https://juan940616.wixstudio.com/novomedia" target="_blank" class="btn-visit">Consultar Estrategia</a>
+      </div>
+    </article>
+
+  </section>
+
+  <a href="index.html" class="btn-regresar">← Volver al Home</a>
+
+</body>
+</html>

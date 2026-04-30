@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Juan Hernández | Portafolio Vertical</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pixi.js/7.2.4/pixi.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tsparticles@2.12.0/tsparticles.bundle.min.js"></script>
+</head>
+<body>
+
+  <div class="menu-flotante-container">
+    <button class="btn-flotante" id="btn-flotante" aria-label="Abrir menú">
+      <span class="linea"></span>
+      <span class="linea"></span>
+      <span class="linea"></span>
+    </button>
+    
+    <nav class="menu-desplegable" id="menu-desplegable">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#portafolio">Portafolio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <section id="inicio" class="hero-futurista">
+    
+    
+
+    <div id="fondo-animado"></div>
+
+    <div class="contenido-hero">
+        
+        <div class="texto-principal">
+            <div class="status-bar">
+                <span class="punto-parpadeo"></span> SYSTEM ONLINE
+            </div>
+            <h1 class="impacto neon-text">JUAN HERNÁNDEZ</h1>
+            <h2 class="subtitulo">DESARROLLO WEB <span class="separador">|</span> MULTIMEDIA</h2>
+            <p class="frase-valor">
+                Arquitectura digital de alto rendimiento y diseño inmersivo.
+            </p>
+            <div class="botones-box">
+                <a href="#portafolio" class="btn-glow">INICIALIZAR PROYECTO</a>
+            </div>
+        </div>
+
+        <div class="visual-interactivo">
+            <div class="aura-energia"></div>
+            <img src="img/BENVENDO.png" alt="Quantum Interface" class="png-movimiento">
+        </div>
+
+    </div>
+
+    <div class="scroll-down">
+        <div class="linea-animada"></div>
+    </div>
+
+</section>
+
+    <!-- Sección Portafolio -->
+<section class="seccion" id="portafolio">
+  <h2 class="titulo-seccion">Portafolio</h2>
+  <div class="tarjetas">
+    <!-- Tarjeta 1 -->
+    <div class="tarjeta">
+      <a href="portafolio-grafico.html"> <!-- Redirige al otro index -->
+        <img src="img/jaguarr-sin-fondo.webp" alt="Proyecto 1">
+      </a>
+      <h3>Portafolio Grafico </h3>
+      <p> Desarrollo creativo de  Logos , Banners , flayers ,
+         muckups , Diseño web  PHOTOSHOP , LLUSTRATOR.</p>
+    </div>
+
+    <!-- Tarjeta 2 -->
+    <div class="tarjeta">
+      <a href="desarrolloweb.html">
+        <img src="img/OSOh-sin-fondo.webp" alt="Proyecto 2">
+      </a>
+      <h3>Desarrollo web y software</h3>
+      <p>Desarrollo de apps web y sotfware empresaral.</p>
+    </div>
+
+    <!-- Tarjeta 3 -->
+    <div class="tarjeta">
+      <a href="uxartfcal.html">
+        <img src="img/UAKAMAYA-sin-fondo.webp" alt="Proyecto 3">
+      </a>
+      <h3>Proyecto 3</h3>
+      <p>Descripción breve del proyecto.</p>
+    </div>
+  </div>
+</section>
+
+
+    <section id="servicios" class="seccion">
+      <h2 class="titulo-seccion">Servicios</h2>
+      <div class="servicios-lista">
+        <ul>
+          <li><span>✔</span> Portafolio gráfico</li>
+          <li><span>✔</span> Desarrollo web</li>
+          <li><span>✔</span> Inteligencia Artificial</li>
+          <li><span>✔</span> Programación en Python</li>
+          <li><span>✔</span> Producción audiovisual</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion">
+      <h2 class="titulo-seccion">Contacto</h2>
+      <form class="formulario-contacto">
+        <div class="grupo-input">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre..." required>
+        </div>
+
+        <div class="grupo-input">
+          <label for="email">Correo</label>
+          <input type="email" id="email" name="email" placeholder="Tu correo..." required>
+        </div>
+
+        <div class="grupo-input">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="¿En qué puedo ayudarte?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-enviar">Enviar Mensaje</button>
+      </form>
+    </section>
+
+  </main>
+
+  <div id="modal-ia" class="modal">
+    <div class="modal-contenido">
+      <span class="cerrar" onclick="cerrarModal('ia')">&times;</span>
+      <h2>Inteligencia Artificial</h2>
+      <p>Proyectos de automatización y generación con IA.</p>
+    </div>
+  </div>
+  <footer>
+    <p>© 2026 Juan Hernández - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+  const btnFlotante = document.querySelector('.btn-flotante');
+  const menuDesplegable = document.querySelector('.menu-desplegable');
+
+  btnFlotante.addEventListener('click', () => {
+    menuDesplegable.classList.toggle('activo');
+  });
+</script>
+
+</body>
+</html>
